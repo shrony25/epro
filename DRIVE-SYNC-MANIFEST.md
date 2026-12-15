@@ -56,13 +56,13 @@ These are protected snapshots. Do not overwrite them with v1.17 before explicit 
 | `Evaluation-Pro-v1.13-Master-Source.user.js` | [Evaluation-Pro-v1.13-Master-Source.user.js](https://drive.google.com/file/d/12rS1sAwFR8_RNLPJu-T2jP3k5FGH8IO2/view?usp=drivesdk) | `12rS1sAwFR8_RNLPJu-T2jP3k5FGH8IO2` | `af08e7e3faa2c60b84592f10fda946b49c99c50a28126f9b446a6f39d22e5360` |
 | `Evaluation-Pro-v1.15-Master-Source.user.js` | [Evaluation-Pro-v1.15-Master-Source.user.js](https://drive.google.com/file/d/1i1NYGzp0bDJ6rkizCYUUSTKsQSwUKfSk/view?usp=drivesdk) | `1i1NYGzp0bDJ6rkizCYUUSTKsQSwUKfSk` | `917e2b378441dc473f080ad63a9d06e487422f84d67cb25987f6e849734fbbb4` |
 | `Evaluation-Pro-v1.16-Master-Source.user.js` | [Evaluation-Pro-v1.16-Master-Source.user.js](https://drive.google.com/file/d/17KircUVm7phuZeSmUDfYRsFWqdW3Owzt/view?usp=drivesdk) | `17KircUVm7phuZeSmUDfYRsFWqdW3Owzt` | `cf8e7da63983e4d4fda69b8cea02b907b88e61961920d025efd78ab4dd4ff4ef` |
-| `Evaluation-Pro-v1.17-Master-Source.user.js` | **NOT UPLOADED — owner waiver (storage problem)** | `PENDING` | `1a4eb2e33d5bbbd90b558d750b50c3b820045504d320998127ec90a9ea4bfd38` |
+| `Evaluation-Pro-v1.17-Master-Source.user.js` | **NOT UPLOADED — owner waiver (storage problem)** | `PENDING` | `43699006a98ba6885450b332142e69a61b1301697dda7979174840032a40ea1b` |
 
 ### `03-v1.17-Personal-Test`
 
 | Repository path | Drive file | Drive ID | SHA-256 |
 |---|---|---|---|
-| `Evaluation-Pro-v1.17-Test.user.js` | **NOT UPLOADED — owner waiver (storage problem)** | `PENDING` | `f6bd0275a5484d52628bc84851cca8af29e9c9141f4597c0660a0f50e5c7ed8f` |
+| `Evaluation-Pro-v1.17-Test.user.js` | **NOT UPLOADED — owner waiver (storage problem)** | `PENDING` | `53f5400de0cf519e0a9aade115c866a01af2449ceaf187dd651e7f457668a2c7` |
 | `Evaluation-Pro-v1.17-Test-previous-2026-11-01.user.js` | [historical previous v1.17 artifact](https://drive.google.com/file/d/1kFWHNYSszDiodUOvwFOis529wk_sCGTs/view?usp=drivesdk) | `1kFWHNYSszDiodUOvwFOis529wk_sCGTs` | `99bacb1b36265ef36015038c5c48a992e93ff24dbc6808dcec4e8bea6c27884c` |
 
 ### `04-Validation-Tests`
@@ -73,7 +73,7 @@ These are protected snapshots. Do not overwrite them with v1.17 before explicit 
 | `tests/suite-B-dropdowns-buttons-trial.js` | [suite-B-dropdowns-buttons-trial.js](https://drive.google.com/file/d/1PHN2PRpy5aHze1LnCg1y0klDjT4P_Sd0/view?usp=drivesdk) | `1PHN2PRpy5aHze1LnCg1y0klDjT4P_Sd0` | `fbc1102b1a8f7396089109f2e642c96884528b1413823abfb90fc973bfc7feb7` |
 | `tests/suite-C-hardware-fingerprint.js` | [suite-C-hardware-fingerprint.js](https://drive.google.com/file/d/1jkHAGLcEymByM0Iwrz_r7gD1ZM1di-il/view?usp=drivesdk) | `1jkHAGLcEymByM0Iwrz_r7gD1ZM1di-il` | `b281f9ee3d1f93dd279cade963d77a3375123f1c6041a9174c42a31e464877c5` |
 | `tests/suite-D-remote-license.js` | [suite-D-remote-license.js](https://drive.google.com/file/d/17SxOe-YgEIelYiH1d8unPgOtPpU4_WX2/view?usp=drivesdk) | `17SxOe-YgEIelYiH1d8unPgOtPpU4_WX2` | `1fb73912e0f05d3cc2c2b3c335e5f9f86b2e82e654e14aff1489fdce5960f0d4` |
-| `tests/v117-validation.test.js` | **NOT UPLOADED — owner waiver (storage problem)** | `PENDING` | `6ee1d963e50a1a2339472536616e6f4edd8e1a9e01336a793865798c19958793` |
+| `tests/v117-validation.test.js` | **NOT UPLOADED — owner waiver (storage problem)** | `PENDING` | `2fef3724ce1f14da4cf8c530924003aae4175fd8cc8d9167ab797820a8c33436` |
 | `tools/build-v117.js` | **NOT UPLOADED — owner waiver (storage problem)** | `PENDING` | `d3a125807d0b4f7d3ce8e92998f7b9809416505782d49db71dcd84e4b7893937` |
 
 ### `05-License-Server`
@@ -99,9 +99,9 @@ The current branch now contains the following locally validated private files:
 
 | Local path | Version/status | SHA-256 | Drive status |
 |---|---|---|---|
-| `Evaluation-Pro-v1.17-Master-Source.user.js` | readable v1.17 private master | `1a4eb2e33d5bbbd90b558d750b50c3b820045504d320998127ec90a9ea4bfd38` | Not uploaded by owner waiver (storage problem) |
-| `Evaluation-Pro-v1.17-Test.user.js` | obfuscated v1.17 LTM Parallel-4 personal test | `f6bd0275a5484d52628bc84851cca8af29e9c9141f4597c0660a0f50e5c7ed8f` | Not uploaded by owner waiver (storage problem) |
-| `tests/v117-validation.test.js` | integrated 59/0 validation harness | `6ee1d963e50a1a2339472536616e6f4edd8e1a9e01336a793865798c19958793` | Not uploaded by owner waiver (storage problem) |
+| `Evaluation-Pro-v1.17-Master-Source.user.js` | readable v1.17 private master | `43699006a98ba6885450b332142e69a61b1301697dda7979174840032a40ea1b` | Not uploaded by owner waiver (storage problem) |
+| `Evaluation-Pro-v1.17-Test.user.js` | obfuscated v1.17 LTM Parallel-4 personal test | `53f5400de0cf519e0a9aade115c866a01af2449ceaf187dd651e7f457668a2c7` | Not uploaded by owner waiver (storage problem) |
+| `tests/v117-validation.test.js` | integrated 61/0 validation harness | `2fef3724ce1f14da4cf8c530924003aae4175fd8cc8d9167ab797820a8c33436` | Not uploaded by owner waiver (storage problem) |
 | `tools/build-v117.js` | private rebuild helper | `d3a125807d0b4f7d3ce8e92998f7b9809416505782d49db71dcd84e4b7893937` | Not uploaded by owner waiver (storage problem) |
 
 The previous Drive artifact was renamed, not deleted, to preserve rollback history:
@@ -115,9 +115,9 @@ The following files were rebuilt and validated locally after the owner requested
 
 | Local path | SHA-256 | Status |
 |---|---|---|
-| `Evaluation-Pro-v1.17-Master-Source.user.js` | `1a4eb2e33d5bbbd90b558d750b50c3b820045504d320998127ec90a9ea4bfd38` | Local readable private source; 59/0 |
-| `Evaluation-Pro-v1.17-Test.user.js` | `f6bd0275a5484d52628bc84851cca8af29e9c9141f4597c0660a0f50e5c7ed8f` | Local obfuscated private test build; 59/0 |
-| `tests/v117-validation.test.js` | `6ee1d963e50a1a2339472536616e6f4edd8e1a9e01336a793865798c19958793` | Local exact-build harness |
+| `Evaluation-Pro-v1.17-Master-Source.user.js` | `43699006a98ba6885450b332142e69a61b1301697dda7979174840032a40ea1b` | Local readable private source; 61/0 |
+| `Evaluation-Pro-v1.17-Test.user.js` | `53f5400de0cf519e0a9aade115c866a01af2449ceaf187dd651e7f457668a2c7` | Local obfuscated private test build; 61/0 |
+| `tests/v117-validation.test.js` | `2fef3724ce1f14da4cf8c530924003aae4175fd8cc8d9167ab797820a8c33436` | Local exact-build harness |
 | `tools/build-v117.js` | `d3a125807d0b4f7d3ce8e92998f7b9809416505782d49db71dcd84e4b7893937` | Local rebuild helper |
 
 No Drive ID is assigned for these follow-up versions by design. Existing Drive archive files were not overwritten.
@@ -128,9 +128,19 @@ The owner supplied the contractor-list screenshot showing row actions `Edit | Vi
 
 | Local path | SHA-256 | Status |
 |---|---|---|
-| `Evaluation-Pro-v1.17-Master-Source.user.js` | `1a4eb2e33d5bbbd90b558d750b50c3b820045504d320998127ec90a9ea4bfd38` | Local readable private source; 59/0 |
-| `Evaluation-Pro-v1.17-Test.user.js` | `f6bd0275a5484d52628bc84851cca8af29e9c9141f4597c0660a0f50e5c7ed8f` | Local obfuscated private test build; 59/0 |
-| `tests/v117-validation.test.js` | `6ee1d963e50a1a2339472536616e6f4edd8e1a9e01336a793865798c19958793` | Local exact-build harness |
+| `Evaluation-Pro-v1.17-Master-Source.user.js` | `43699006a98ba6885450b332142e69a61b1301697dda7979174840032a40ea1b` | Local readable private source; 61/0 |
+| `Evaluation-Pro-v1.17-Test.user.js` | `53f5400de0cf519e0a9aade115c866a01af2449ceaf187dd651e7f457668a2c7` | Local obfuscated private test build; 61/0 |
+| `tests/v117-validation.test.js` | `2fef3724ce1f14da4cf8c530924003aae4175fd8cc8d9167ab797820a8c33436` | Local exact-build harness |
+
+## Current local-only correction — 2026-12-15
+
+The owner clarified that `Edit` is exclusively for Verify All. Serial and LTM Parallel-4 must continue to use only fresh `Evaluate Tenderer` links; e-GP adds Edit after a form has started. The local private build and tests were corrected accordingly. Drive/Docs synchronization remains waived by the owner.
+
+| Local path | SHA-256 | Status |
+|---|---|---|
+| `Evaluation-Pro-v1.17-Master-Source.user.js` | `43699006a98ba6885450b332142e69a61b1301697dda7979174840032a40ea1b` | Local readable private source; 61/0 |
+| `Evaluation-Pro-v1.17-Test.user.js` | `53f5400de0cf519e0a9aade115c866a01af2449ceaf187dd651e7f457668a2c7` | Local obfuscated private test build; 61/0 |
+| `tests/v117-validation.test.js` | `2fef3724ce1f14da4cf8c530924003aae4175fd8cc8d9167ab797820a8c33436` | Local exact-build harness |
 
 ## Synchronization rules for future changes
 

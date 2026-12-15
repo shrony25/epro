@@ -1262,20 +1262,19 @@
             return true;
         });
     }
-    function getEditContractorLinks() {
+    function getVerifyEditLinks() {
         const editLinks = Array.from(document.querySelectorAll('a')).filter(a => {
             if (!/^edit$/i.test(normText(a))) return false;
             const row = a.closest('tr');
             const rowText = normText(row || a);
-            // The e-GP contractor-list page uses Edit/View actions below the
-            // clarification text instead of the older Evaluate Tenderer label.
+            // The screenshot-specific Edit action is for Verify All only.
             return /seek\s+clarification|no\s+question|evaluate\s+tenderer|\bview\b/i.test(rowText);
         });
         return uniqueContractorLinks(editLinks);
     }
     function getTendererLinks() {
-        const editLinks = getEditContractorLinks();
-        if (editLinks.length) return editLinks;
+        // Evaluation automation must use only untouched contractors. Once one
+        // form is accepted e-GP adds Edit; that Edit link belongs to Verify All.
         const evaluateLinks = Array.from(document.querySelectorAll('a')).filter(a => {
             const text = normText(a);
             return text === 'Evaluate Tenderer' || /evaluate\s+tenderer/i.test(text);
@@ -1949,15 +1948,16 @@
             return;
         }
         const page = detectPage();
-        if (!page.isTenderList || page.isFormPage) {
+        const editLinks = getVerifyEditLinks();
+        if ((!page.isTenderList && !editLinks.length) || page.isFormPage) {
             showFlash('⚠️ Verify All চালাতে 1.png-এর contractor list page-এ থাকতে হবে।', 12000);
             Logger.add('Verify All requires the contractor list page');
             return;
         }
-        const links = getTendererLinks();
+        const links = editLinks;
         if (!links.length) {
-            showFlash('⚠️ Contractor list-এ কোনো Edit বা Evaluate Tenderer link পাওয়া যায়নি।', 12000);
-            Logger.add('Verify All found no Edit/Evaluate Tenderer contractor links');
+            showFlash('⚠️ এই list-এ কোনো Edit link পাওয়া যায়নি। আগে অন্তত একটি form শুরু হলে e-GP Edit link দেখাবে।', 12000);
+            Logger.add('Verify All found no Edit contractor links');
             return;
         }
         const targets = links.map((link, index) => {
@@ -1977,7 +1977,7 @@
         RunStore.set('VERIFY_RESULTS', []);
         RunStore.set('VERIFY_LIST_URL', String(location.href || ''));
         RunStore.set('VERIFY_SUMMARY', null);
-        Logger.add(`▶ Verify All started • ${targets.length} contractors • fast page traversal`);
+        Logger.add(`▶ Verify All started • ${targets.length} Edit pages • fast verification`);
         void runFastVerifyAll();
         updateProUI();
     }
@@ -2017,7 +2017,7 @@
         if (RunStore.get('VERIFY_ENGINE', 'navigation') !== 'navigation') return;
         const page = detectPage();
         if (page.isFormPage) await verifyFormListPage();
-        else if (page.isTenderList) await verifyTendererListPage();
+        else if (page.isTenderList || getVerifyEditLinks().length) await verifyTendererListPage();
         else {
             RunStore.set('VERIFY_RUN', '0');
             RunStore.set('VERIFY_PHASE', 'stopped');

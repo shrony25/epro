@@ -306,7 +306,7 @@ The follow-up correction addresses the owner's screenshots and observed behavior
 - When all four workers are done, the controller marks the job `refreshing`, reloads the current form-list page, consumes the refresh checkpoint in the reloaded master tab, records the visible form-list inspection, and uses the saved contractor-list URL or the e-GP back link to return. The next contractor is not opened before this state transition.
 - The contractor-list URL is persisted per tab before each contractor is opened, so a missing/changed dashboard link does not leave the master tab stuck. Serial completion uses the same direct return helper.
 - A short offline-license cooldown prevents a repeated remote transport outage from adding the three remote retry waits to every page during a fast multi-page operation. A confirmed active/revoked/not-registered response clears that cooldown; local valid licenses remain allowed during the outage.
-- `Verify All` is visible as a separate panel button. It can start only from the contractor list and does not submit forms. It prioritizes the screenshot page's `Edit` links and falls back to `Evaluate Tenderer`. It reads each authenticated Edit URL concurrently (up to six pages) with no human-scale delay, inspects the four known form rows/statuses, records pending/unknown/completed form names, and displays a final complete/incomplete summary while keeping the master list page responsive. If fetch is unavailable or returns a non-form/login page, it falls back to real Edit-page navigation with an 80 ms transition delay. The verification run has its own tab-scoped state and does not alter evaluation counters.
+- `Verify All` is visible as a separate panel button. It can start only from the contractor list and does not submit forms. It uses the screenshot page's `Edit` links only. It reads each authenticated Edit URL concurrently (up to six pages) with no human-scale delay, inspects the four known form rows/statuses, records pending/unknown/completed form names, and displays a final complete/incomplete summary while keeping the master list page responsive. If fetch is unavailable or returns a non-form/login page, it falls back to real Edit-page navigation with an 80 ms transition delay. The evaluation automation itself does not use Edit: serial and LTM Parallel-4 continue to select only fresh `Evaluate Tenderer` links, because e-GP adds Edit after any form has been started.
 
 The new behavior remains private v1.17 test functionality. Public v1.16 files and deployment remain untouched.
 
@@ -320,10 +320,10 @@ The corrected v1.17 readable build and obfuscated artifact were both syntax-chec
 
 | Build | Integrated v1.17 harness | Syntax |
 |---|---:|---:|
-| Readable v1.17 source | **59 passed, 0 failed** | `node --check` passed |
-| Obfuscated v1.17 test build | **59 passed, 0 failed** | `node --check` passed |
+| Readable v1.17 source | **61 passed, 0 failed** | `node --check` passed |
+| Obfuscated v1.17 test build | **61 passed, 0 failed** | `node --check` passed |
 
-`tests/v117-validation.test.js` is the current exact-build acceptance harness. It covers the v1.17 labels and speed options, one-tab-only operation, tab isolation, checkpoint progress, Smart Fast readiness and non-zero submit delay, worker tab close, master refresh/back-navigation, Edit-based contractor-list detection, concurrent fast Verify All fetch and navigation fallback, LTM-only Parallel-4 dispatch/exact-four safety, Verify All traversal and status report, hardware fingerprint compatibility, temporary offline allowance, confirmed revoke blocking, and obfuscated behavior. Both exact builds produced zero stderr warnings.
+`tests/v117-validation.test.js` is the current exact-build acceptance harness. It covers the v1.17 labels and speed options, one-tab-only operation, tab isolation, checkpoint progress, Smart Fast readiness and non-zero submit delay, worker tab close, master refresh/back-navigation, Evaluate-only serial/Parallel-4 contractor selection, Edit-only Verify All selection, concurrent fast Verify All fetch and navigation fallback, LTM-only Parallel-4 dispatch/exact-four safety, Verify All traversal and status report, hardware fingerprint compatibility, temporary offline allowance, confirmed revoke blocking, and obfuscated behavior. Both exact builds produced zero stderr warnings.
 
 The tracked A/B/C/D scripts remain historical regression suites containing pre-v1.17 storage/timing assumptions in places (global runtime keys, the obsolete `safe` option, and old jsdom timing). Their historical zero-failure totals from the earlier adapted baseline remain documented in the changelog; the 55/0 integrated harness is the current acceptance evidence for this private implementation and must be rerun after later modifications.
 
@@ -474,6 +474,15 @@ If the owner later requests a public v1.17 release, first confirm that the reque
 - Extended the v1.17 harness with the screenshot-shaped Edit contractor list, Edit-based automation, fast fetch verification, and navigation fallback checks.
 - Rebuilt the private obfuscated artifact. Exact readable and obfuscated validation: **59 passed, 0 failed** each; both syntax checks passed and validation stderr was empty.
 - Public v1.16 files and deployment remain unchanged. Public v1.17 release remains blocked. No Drive upload or Google Doc append was performed, per the owner's storage instruction.
+
+### 2026-12-15 — correction: Edit is Verify All-only; evaluation remains Evaluate Tenderer-only
+
+- Owner clarified that `Edit` must not be used by Master/Parallel-4. On e-GP, a contractor initially exposes `Evaluate Tenderer`; after any one of the four forms is started/accepted, e-GP exposes `Edit`. Therefore using Edit for evaluation would select partially processed contractors incorrectly.
+- Reverted the evaluation contractor selector to `Evaluate Tenderer` only for serial and LTM Parallel-4. An Edit-only partial list now stops instead of starting a new evaluation; a mixed list selects only the fresh Evaluate Tenderer row.
+- Kept `Edit` as the exclusive target for Verify All, including the screenshot-specific row/context filter and the fast authenticated fetch path/fallback navigation.
+- Extended the exact-build harness with Edit-only Verify All, Evaluate-only automation, Edit-only partial-stop, and mixed-list selection checks.
+- Rebuilt the private obfuscated artifact. Exact readable and obfuscated validation: **61 passed, 0 failed** each; both syntax checks passed and validation stderr was empty.
+- Public v1.16 files/deployment remain unchanged; no Drive upload or Google Doc append was performed.
 
 ### Future entries
 

@@ -32,12 +32,16 @@ const FORM_LIST = `<!doctype html><html><body><div>Company Details</div><div>Pac
 <a href="/form/1">Evaluate Form</a><a href="/form/2">Evaluate Form</a><a href="/form/3">Evaluate Form</a><a href="/form/4">Evaluate Form</a>
 <a class="action-button-goback" href="/dashboard">Go back to Dashboard</a></body></html>`;
 const VERIFY_TENDER_LIST = `<!doctype html><html><body><div>List of Tenderers</div><table><tbody>
-<tr><td>1</td><td>Contractor Alpha</td><td><a href="/contractor/1">Evaluate Tenderer</a></td></tr>
-<tr><td>2</td><td>Contractor Beta</td><td><a href="/contractor/2">Evaluate Tenderer</a></td></tr>
+<tr><td>1</td><td>Contractor Alpha</td><td><a href="/contractor/1">Seek Clarification from Tenderer</a><br>No Question Posted yet<br><a href="/contractor/1">Edit</a> | <a href="/contractor/1/view">View</a></td></tr>
+<tr><td>2</td><td>Contractor Beta</td><td><a href="/contractor/2">Seek Clarification from Tenderer</a><br>No Question Posted yet<br><a href="/contractor/2">Edit</a> | <a href="/contractor/2/view">View</a></td></tr>
 </tbody></table></body></html>`;
 const EDIT_TENDER_LIST = `<!doctype html><html><body><div>List of Tenderers</div><table><tbody>
 <tr><td>14</td><td>Lavi Construction</td><td><a href="/contractor/14">Seek Clarification from Tenderer</a><br>No Question Posted yet<br><a href="/contractor/14">Edit</a> | <a href="/contractor/14/view">View</a></td></tr>
 <tr><td>15</td><td>M/S Purnota Enterprise</td><td><a href="/contractor/15">Seek Clarification from Tenderer</a><br>No Question Posted yet<br><a href="/contractor/15">Edit</a> | <a href="/contractor/15/view">View</a></td></tr>
+</tbody></table></body></html>`;
+const MIXED_TENDER_LIST = `<!doctype html><html><body><div>List of Tenderers</div><table><tbody>
+<tr><td>14</td><td>Partly Started Contractor</td><td><a href="/contractor/14">Seek Clarification from Tenderer</a><br>No Question Posted yet<br><a href="/contractor/14">Edit</a> | <a href="/contractor/14/view">View</a></td></tr>
+<tr><td>15</td><td>Fresh Contractor</td><td><a href="/contractor/15" id="fresh-evaluate">Evaluate Tenderer</a></td></tr>
 </tbody></table></body></html>`;
 const VERIFY_COMPLETE_FORM_LIST = `<!doctype html><html><body><div>Company Details</div><div>Package Information</div><div>Form Name</div><table><tbody>
 <tr><td>e-Tender Submission Letter (Form e-PW2B-1)</td><td>Evaluated</td><td>View Form</td></tr>
@@ -285,8 +289,13 @@ function close(result) { if (result && result.dom) result.dom.window.close(); }
     console.log('\n=== Edit-based contractor list compatibility ===');
     const editAutoStore = seedPro('editAuto', { [runtimeKey('editAuto', 'AUTO_RUN')]: '1' });
     const editAuto = await boot(EDIT_TENDER_LIST, editAutoStore, { tab: 'editAuto' }, 2300);
-    check('automation recognizes Edit as the contractor action', editAuto.clicks.some(click => click.text === 'Edit'), JSON.stringify(editAuto.clicks));
+    check('evaluation automation does not use Edit as its contractor action', !editAuto.clicks.some(click => click.text === 'Edit'), JSON.stringify(editAuto.clicks));
+    check('Edit-only partial list stops without starting a new evaluation', runtimeRaw(editAutoStore, 'editAuto', 'AUTO_RUN') === '0');
     close(editAuto);
+    const mixedAutoStore = seedPro('mixedAuto', { [runtimeKey('mixedAuto', 'AUTO_RUN')]: '1' });
+    const mixedAuto = await boot(MIXED_TENDER_LIST, mixedAutoStore, { tab: 'mixedAuto' }, 2300);
+    check('evaluation automation selects only the fresh Evaluate Tenderer link', mixedAuto.clicks.some(click => click.id === 'fresh-evaluate') && !mixedAuto.clicks.some(click => click.text === 'Edit'), JSON.stringify(mixedAuto.clicks));
+    close(mixedAuto);
     const editVerifyStore = seedPro('editVerify', { [runtimeKey('editVerify', 'AUTO_RUN')]: '0' });
     const editVerify = await boot(EDIT_TENDER_LIST, editVerifyStore, {
         tab: 'editVerify',
